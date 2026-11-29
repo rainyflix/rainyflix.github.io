@@ -1,49 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rainyflix Photography</title>
 
-  <link rel="icon" href="../images/Raindrop.ico" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="../images/Raindrop.png" type="image/png" />
-  <link rel="icon" sizes="192x192" href="../images/Raindrop.png" type="image/png" />
+  <link rel="icon" href="../images/Raindrop.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="../images/Raindrop.png" type="image/png">
+  <link rel="icon" sizes="192x192" href="../images/Raindrop.png" type="image/png">
 
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="photography.css" />
+  <script>document.documentElement.className='js'</script>
+  <link rel="preload" as="image" href="../images/Planetary-Forest-Background.jpg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="photography.css">
 </head>
 <body>
-  <button id="copyButton" title="Share Website Link" aria-label="Copy page URL" class="copy-url-btn">
+  <button id="copyButton" class="copy-url-btn" type="button" title="Share Website Link" aria-label="Copy page URL">
     <span class="icon clipboard-icon">🔗</span>
     <span class="icon checkmark-icon">✅</span>
   </button>
 
-<div class="fade-in-element">
   <div class="page" id="page">
-    <main class="container">
+    <header class="container rise">
       <h1>@Rainyflix</h1>
-        <nav class="small-buttons" aria-label="Section navigation">
-          <a href="/" class="small-btn">Links</a>
-          <a href="/photography/" class="small-btn is-active" aria-current="page">Photography</a>
-      	</nav>
-</div>
+      <nav class="small-buttons" aria-label="Section navigation">
+        <a href="/" class="small-btn">Links</a>
+        <a href="/photography/" class="small-btn is-active" aria-current="page">Photography</a>
+      </nav>
+    </header>
 
-<section class="hero-intro-wrapper">
-    <section class="hero-grid">
-    <article class="hero-photo reveal">
-    <div class="frame">
-      <img src="../images/main-photo.jpg" alt="Nick Reflected Photographer" />
-    </div>
-    <div class="hero-caption">
-      <h2>Atmosphere, lights, and calmness.</h2>
-      <p>A curated gallery page designed for cinematic photography, nature studies, and visual storytelling.</p>
-    </div>
-  </article>
-</section>
+    <main>
+      <section class="hero-intro-wrapper">
+        <div class="hero-grid">
+          <article class="hero-photo reveal">
+            <img src="../images/main-photo.jpg" alt="Nick Reflected Photographer" fetchpriority="high">
+            <div class="hero-caption">
+              <h2>Atmosphere, lights, and calmness.</h2>
+              <p>A curated gallery page designed for cinematic photography, nature studies, and visual storytelling.</p>
+            </div>
+          </article>
+        </div>
 
-        <article class="intro-panel reveal" style="animation-delay:0.1s;">
+        <article class="intro-panel reveal" style="--d:.1s">
           <span class="kicker">Photography Portfolio</span>
-          <h1>Collected frames from quiet worlds.</h1>
+          <h2>Collected frames from quiet worlds.</h2>
           <p>
             This page is built as a portfolio-style gallery. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
           <p>
@@ -53,253 +53,112 @@
       </section>
 
       <section class="gallery-section">
-        <div class="gallery-head reveal" style="animation-delay:0.16s;">
-          <h3>Selected Works</h3>
+        <div class="gallery-head reveal" style="--d:.16s">
+          <h2>Selected Works</h2>
           <span>Click any preview to enlarge</span>
         </div>
 
+        <!--
+          Each .thumb is one photo. Title and subtitle come from the label text.
+          Optional attributes on a .thumb button:
+            data-full="../images/photography/xyz-large.jpg"  larger file for the lightbox (thumbnail src stays small)
+            data-purchase-link="https://..."               enables the "Purchase physical print" button
+        -->
         <div class="thumb-grid">
-         <button class="thumb"
-	  type="button"
-	  data-title="A moss-covered tree"
-	  data-subtitle="...with specks of sunshine"
-	  data-art="art-1"
-	  data-purchase-link="">
-  	 <img src="../images/photography/moss-tree.jpg" alt="A moss-covered tree" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>A moss-covered tree</strong>
-          <span>...with specks of sunshine</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/moss-tree.jpg" alt="A moss-covered tree" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>A moss-covered tree</strong><span>...with specks of sunshine</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="A Reflective World"
-	  data-subtitle="Similar, yet different"
-	  data-art="art-2"
-	  data-purchase-link="">
-  	 <img src="../images/photography/a-reflective-world.jpg" alt="A Reflective World" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>A Reflective World</strong>
-          <span>Similar, yet different</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/a-reflective-world.jpg" alt="A Reflective World" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>A Reflective World</strong><span>Similar, yet different</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="Hanging Lanterns"
-	  data-subtitle="Light the way"
-	  data-art="art-3"
-	  data-purchase-link="">
-  	 <img src="../images/photography/hanging-lanterns.jpg" alt="Hanging Lanterns" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>Hanging Lanterns</strong>
-          <span>Light the way</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/hanging-lanterns.jpg" alt="Hanging Lanterns" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>Hanging Lanterns</strong><span>Light the way</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="Christmas in Edinburgh"
-	  data-subtitle="Princess Street"
-	  data-art="art-4"
-	  data-purchase-link="">
-  	 <img src="../images/photography/edinburgh-christmas-market.jpg" alt="Christmas in Edinburgh" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>Christmas in Edinburgh</strong>
-          <span>Princess Street</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/edinburgh-christmas-market.jpg" alt="Christmas in Edinburgh" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>Christmas in Edinburgh</strong><span>Princess Street</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="Sunflowers of Singapore"
-	  data-subtitle="Changi Rooftop Garden"
-	  data-art="art-5"
-	  data-purchase-link="">
-  	 <img src="../images/photography/sunflower-garden.jpg" alt="Sunflowers of Singapore" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>Sunflowers of Singapore</strong>
-          <span>Changi Rooftop Garden</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/sunflower-garden.jpg" alt="Sunflowers of Singapore" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>Sunflowers of Singapore</strong><span>Changi Rooftop Garden</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="Sunset Fjord"
-	  data-subtitle="As the day ends"
-	  data-art="art-6"
-	  data-purchase-link="">
-  	 <img src="../images/photography/fjord-sunset.jpg" alt="Sunset Fjord" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>Sunset Fjord</strong>
-          <span>As the day ends</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/fjord-sunset.jpg" alt="Sunset Fjord" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>Sunset Fjord</strong><span>As the day ends</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="Festplassen"
-	  data-subtitle="No rain included"
-	  data-art="art-7"
-	  data-purchase-link="">
-  	 <img src="../images/photography/festplassen.jpg" alt="Festplassen" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>Festplassen</strong>
-          <span>No rain included</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/festplassen.jpg" alt="Festplassen" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>Festplassen</strong><span>No rain included</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="Hungry cat"
-	  data-subtitle="He smells your treats"
-	  data-art="art-8"
-	  data-purchase-link="">
-  	 <img src="../images/photography/curious-cat.jpg" alt="Hungry cat" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>Hungry cat</strong>
-          <span>He smells your treats</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/curious-cat.jpg" alt="Hungry cat" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>Hungry cat</strong><span>He smells your treats</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="Dry River Drain"
-	  data-subtitle="More flooding needed"
-	  data-art="art-9"
-	  data-purchase-link="">
-  	 <img src="../images/photography/dry-river-drain.jpg" alt="Dry River Drain" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>Dry River Drain</strong>
-          <span>More flooding needed</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/dry-river-drain.jpg" alt="Dry River Drain" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>Dry River Drain</strong><span>More flooding needed</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="Glowing mushrooms"
-	  data-subtitle="Lumagica Bergenhus Fortress"
-	  data-art="art-10"
-	  data-purchase-link="">
-  	 <img src="../images/photography/glowing-mushrooms.jpg" alt="Glowing mushrooms" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>Glowing mushrooms</strong>
-          <span>Lumagica Bergenhus Fortress</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/glowing-mushrooms.jpg" alt="Glowing mushrooms" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>Glowing mushrooms</strong><span>Lumagica Bergenhus Fortress</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="A cold smile"
-	  data-subtitle="on a cold day"
-	  data-art="art-11"
-	  data-purchase-link="">
-  	 <img src="../images/photography/cold-smile.jpg" alt="A cold smile" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>A cold smile</strong>
-          <span>on a cold day</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/sleeping-bee.jpg" alt="Sleeping Bee" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>Sleeping Bee</strong><span>Rest now, weary traveller</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="Sleeping Bee"
-	  data-subtitle="Rest now, weary traveller"
-	  data-art="art-12"
-	  data-purchase-link="">
-  	 <img src="../images/photography/sleeping-bee.jpg" alt="Sleeping Bee" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>Sleeping Bee</strong>
-          <span>Rest now, weary traveller</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/cityscape-dawn.jpg" alt="City at Dawn" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>City at Dawn</strong><span>A new day begins</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="City at Dawn"
-	  data-subtitle="A new day begins"
-	  data-art="art-13"
-	  data-purchase-link="">
-  	 <img src="../images/photography/cityscape-dawn.jpg" alt="City at Dawn" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>City at Dawn</strong>
-          <span>A new day begins</span>
-         </div>
-        </button>
+          <button class="thumb" type="button">
+            <img src="../images/photography/misty-tower.jpg" alt="The Misty Tower" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>The Misty Tower</strong><span>Do not enter</span></span>
+          </button>
 
-         <button class="thumb"
-	  type="button"
-	  data-title="The Misty Tower"
-	  data-subtitle="Do not enter"
-	  data-art="art-14"
-	  data-purchase-link="">
-  	 <img src="../images/photography/misty-tower.jpg" alt="The Misty Tower" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>The Misty Tower</strong>
-          <span>Do not enter</span>
-         </div>
-        </button>
-
-         <button class="thumb"
-	  type="button"
-	  data-title="Norwegian Aurora"
-	  data-subtitle="A rare sight"
-	  data-art="art-15"
-	  data-purchase-link="">
-  	 <img src="../images/photography/norwegian-aurora.jpg" alt="Norwegian Aurora" style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;" />
-          <div class="thumb-label">
-          <strong>Norwegian Aurora</strong>
-          <span>A rare sight</span>
-         </div>
-        </button>
-
-          <!-- Add more thumbnails similarly -->
+          <button class="thumb" type="button">
+            <img src="../images/photography/norwegian-aurora.jpg" alt="Norwegian Aurora" loading="lazy" decoding="async">
+            <span class="thumb-label"><strong>Norwegian Aurora</strong><span>A rare sight</span></span>
+          </button>
         </div>
 
-        <div class="gallery-footer reveal" style="animation-delay:0.22s;">
-        <!-- Footer -->
-        <footer id="footer">
-          <div class="footer-content">
-            <p>© 2026 Rainyflix. All rights reserved.</p>
-
-
-          </div>
-        </footer>
-
+        <div class="gallery-footer reveal" style="--d:.22s">
+          <footer id="footer">
+            <div class="footer-content">
+              <p>© 2026 Rainyflix. All rights reserved.</p>
+            </div>
+          </footer>
         </div>
       </section>
     </main>
   </div>
 
   <div class="modal-overlay" id="imageOverlay" hidden>
-    <div class="lightbox-modal" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-describedby="lightboxDesc">
+    <div class="lightbox-modal" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-describedby="lightboxDesc" tabindex="-1">
       <button class="close-lightbox" id="closeLightbox" type="button" aria-label="Close expanded image">×</button>
-<button
-  class="lightbox-nav lightbox-prev"
-  id="previousImage"
-  type="button"
-  aria-label="View previous photograph"
-  aria-controls="lightboxFigure"
->
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="m14 5-7 7 7 7" />
-  </svg>
-</button>
 
-<button
-  class="lightbox-nav lightbox-next"
-  id="nextImage"
-  type="button"
-  aria-label="View next photograph"
-  aria-controls="lightboxFigure"
->
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="m10 5 7 7-7 7" />
-  </svg>
-</button>
-      <figure class="lightbox-figure" id="lightboxFigure">
-      </figure>
+      <button class="lightbox-nav lightbox-prev" id="previousImage" type="button" aria-label="View previous photograph" aria-controls="lightboxFigure">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+      </button>
+      <button class="lightbox-nav lightbox-next" id="nextImage" type="button" aria-label="View next photograph" aria-controls="lightboxFigure">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg>
+      </button>
+
+      <figure class="lightbox-figure" id="lightboxFigure"><img id="lightboxImage" alt=""></figure>
 
       <div class="lightbox-meta">
         <div>
@@ -307,21 +166,19 @@
           <span id="lightboxDesc">Portfolio preview</span>
         </div>
 
-  <div class="purchase-section">
-    <button id="purchaseButton" class="purchase-btn" disabled>
-      Purchase physical print
-      <span id="purchaseStatus" class="status-text">Unavailable</span>
-    </button>
-  </div>
+        <div class="purchase-section">
+          <button id="purchaseButton" class="purchase-btn" type="button" disabled>
+            Purchase physical print
+            <span id="purchaseStatus" class="status-text">Unavailable</span>
+          </button>
+        </div>
 
         <span>Press Esc to close</span>
       </div>
     </div>
   </div>
 
-  <!-- Common scripts -->
   <script src="../script.js"></script>
-  <!-- Photography page scripts -->
   <script src="photography.js"></script>
 </body>
 </html>
