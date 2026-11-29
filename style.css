@@ -1,446 +1,265 @@
-/* style.css */
+/* style.css — shared by the links page and the photography page */
 
-@keyframes riseIn {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* ---------- Base ---------- */
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body,button{font-family:Arial,sans-serif}
+
+body{
+  min-height:100vh;
+  padding:20px;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
 }
 
-.fade-in-element {
-  opacity: 0;
-  transform: translateY(20px);
+/* Fixed background on its own layer: same look as background-attachment:fixed,
+   but scrolls without repainting the whole page. */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(rgba(102,126,234,.6),rgba(118,75,162,.6)),
+    url("../images/Planetary-Forest-Background.jpg") center/cover no-repeat;
 }
 
-.fade-in-element.visible {
-  animation: riseIn 0.7s ease forwards;
+body.modal-open{overflow:hidden}
+
+h1{font-size:24px;margin-bottom:10px}
+p{font-size:16px;margin-bottom:30px;opacity:.9}
+
+/* ---------- Entrance animation (stagger with style="--i:N") ---------- */
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+.rise{animation:riseIn .7s ease backwards;animation-delay:calc(var(--i,0)*.15s)}
+
+/* ---------- Layout ---------- */
+.page{width:100%;transition:filter .25s ease,transform .25s ease}
+.page.is-blurred{filter:blur(10px);transform:scale(.995)}
+
+.container{
+  display:flow-root;
+  text-align:center;
+  width:100%;
+  max-width:400px;
+  margin:40px auto 20px;
 }
 
-/* Basic Reset */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+/* ---------- Section navigation ---------- */
+.small-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+
+.small-btn{
+  font-family:'Manrope',sans-serif;
+  font-size:.88rem;
+  font-weight:700;
+  padding:9px 16px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#f6f8fa,#d9e2ec);
+  color:#333;
+  text-decoration:none;
+  box-shadow:0 4px 6px rgba(0,0,0,.12);
+  border:2px solid transparent;
+  transition:transform .28s ease,box-shadow .28s ease,background .28s ease,color .28s ease;
 }
-
-html, body {
-  width: 100%;
-}
-
-body {
-  /* Parallax background image with fixed attachment */
-  background-image:
-    linear-gradient(rgba(102, 126, 234, 0.6), rgba(118, 75, 162, 0.6)),
-    url('../images/Planetary-Forest-Background.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-
-  min-height: 100vh;
-  color: white;
-  padding: 20px;
-
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-/* Prevent background scroll while modal is open */
-body.modal-open {
-  overflow: hidden;
-}
-
-/* Page wrapper so we can blur everything behind the modal */
-.page {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  transition: filter 250ms ease, transform 250ms ease;
-}
-
-.page.is-blurred {
-  filter: blur(10px);
-  transform: scale(0.995);
-}
-
-.container {
-  text-align: center;
-  width: 100%;
-  max-width: 400px;
-  margin: 40px auto 20px;
-}
-
-.profile-img {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  border: 3px solid white;
-  object-fit: cover;
-  margin-bottom: 15px;
-}
-
-h1 {
-  font-size: 24px;
-  margin-bottom: 10px;
-}
-
-p {
-  font-size: 16px;
-  margin-bottom: 30px;
-  opacity: 0.9;
-}
-
-.main-content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.links {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  overflow: visible;
-}
-
-.small-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 28px;
-}
-
-.small-btn {
-  font-family: 'Manrope', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #f6f8fa, #d9e2ec);
-  color: #333;
-  text-decoration: none;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
-  border: 2px solid transparent;
-  transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease, color 0.28s ease;
-}
-
 .small-btn:hover,
-.small-btn:focus-visible {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: #fff;
-  box-shadow: 0 10px 18px rgba(102, 126, 234, 0.42);
-  transform: translateY(-1px) scale(1.04);
-  outline: none;
+.small-btn:focus-visible{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;
+  box-shadow:0 10px 18px rgba(102,126,234,.42);
+  transform:translateY(-1px) scale(1.04);
+  outline:none;
+}
+.small-btn.is-active{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;
+  border-color:rgba(255,255,255,.7);
+  pointer-events:none;
+  cursor:default;
+}
+.small-btn,
+.small-btn:hover,
+.small-btn:focus-visible,
+.small-btn.is-active{background-origin:border-box}
+
+/* ---------- Copy-URL button ---------- */
+.copy-url-btn{
+  position:fixed;
+  top:20px;
+  right:20px;
+  z-index:10;
+  display:block;
+  width:40px;
+  height:40px;
+  overflow:hidden;
+  border:none;
+  border-radius:50%;
+  background-color:#667eea;
+  color:#fff;
+  font-size:22px;
+  cursor:pointer;
+  box-shadow:0 4px 8px rgba(102,126,234,.6);
+  transition:background-color .3s ease,filter .25s ease,transform .25s ease;
+}
+.copy-url-btn:hover{background-color:#764ba2}
+.copy-url-btn.is-blurred{filter:blur(10px);transform:scale(.995)}
+
+.icon{width:20px;height:20px;object-fit:contain;flex-shrink:0}
+
+.copy-url-btn .icon{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:100%;
+  line-height:1;
+  text-align:center;
+  user-select:none;
+  transform:translate(-50%,-50%);
+  transition:opacity .4s ease,transform .4s ease;
+}
+.clipboard-icon{opacity:1;z-index:2}
+.checkmark-icon{opacity:0;z-index:1;color:#4caf50;transform:translate(-50%,-50%) scale(.5)}
+.copy-url-btn.copied .clipboard-icon{opacity:0;z-index:1;transform:translate(-50%,-50%) scale(.5)}
+.copy-url-btn.copied .checkmark-icon{opacity:1;z-index:2;transform:translate(-50%,-50%)}
+
+/* ---------- Footer ---------- */
+footer#footer{width:100%;margin-top:2px;padding:10px 0 0;text-align:center;color:rgba(255,255,255,.88)}
+.footer-content p{margin-bottom:8px;font-size:13px;opacity:.9}
+
+.footer-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px}
+.footer-nav a{color:rgba(255,255,255,.84);text-decoration:none;transition:opacity .2s ease,color .2s ease}
+.footer-nav a:hover{color:#fff;opacity:1}
+.footer-nav span{opacity:.6}
+
+/* ---------- Links page ---------- */
+.container--fit{width:fit-content;margin-bottom:0}
+.profile{padding-bottom:20px}
+
+.profile-img{
+  width:150px;
+  height:150px;
+  margin-bottom:15px;
+  border-radius:50%;
+  border:3px solid #fff;
+  object-fit:cover;
 }
 
-.small-btn.is-active {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.7);
+.main-content{width:100%;display:flex;flex-direction:column;align-items:center}
+.links{width:100%;display:flex;flex-direction:column;gap:15px}
 
-  pointer-events: none; /* disables clicking */
-  cursor: default;      /* changes cursor to default arrow */
+.link-btn{
+  position:relative;
+  width:100%;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-family:inherit;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.2;
+  text-decoration:none;
+  color:#333;
+  background:linear-gradient(135deg,#f6f8fa,#d9e2ec);
+  border:2px solid transparent;
+  border-radius:30px;
+  box-shadow:0 4px 6px rgba(0,0,0,.1);
+  cursor:pointer;
+  transition:transform .3s ease,box-shadow .3s ease,background .3s ease,color .3s ease,border-color .3s ease;
+}
+.link-btn:hover{
+  color:#fff;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  border-color:#fff;
+  transform:scale(1.05);
+  box-shadow:0 8px 15px rgba(102,126,234,.6);
+}
+.link-btn:active{transform:scale(1.02)}
+
+.left-icon{margin-right:5px}
+.right-icon{margin-left:5px}
+.extra-top-space{margin-top:50px}
+
+/* Clickable character */
+#bouncingCharacterContainer{
+  width:100%;
+  margin-top:40px;
+  display:flex;
+  justify-content:center;
+  cursor:pointer;
+  user-select:none;
+}
+#BouncingRainyPaintStyle{width:44px;height:auto;display:block;transform-origin:bottom center}
+
+@keyframes topJiggle{
+  0%{transform:scaleY(1) translateY(0)}
+  20%{transform:scaleY(1.08) translateY(-2px)}
+  40%{transform:scaleY(.94) translateY(0)}
+  60%{transform:scaleY(1.05) translateY(-1px)}
+  80%{transform:scaleY(.97) translateY(0)}
+  100%{transform:scaleY(1) translateY(0)}
+}
+.bounce{animation:topJiggle .55s ease}
+
+/* ---------- Overlay + modal ----------
+   .modal-overlay is shared with the photography lightbox.
+   The "fitness" modal itself is currently disabled (see index.html). */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  z-index:999;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:rgba(0,0,0,.35);
 }
 
+.modal{
+  width:min(720px,100%);
+  padding:22px;
+  border-radius:22px;
+  color:#f7f7fb;
+  background:rgba(25,20,35,.55);
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 20px 70px rgba(0,0,0,.45);
+}
+.modal h2{font-size:20px;margin-bottom:6px}
+.modal p{margin-bottom:16px;opacity:.9}
 
-.link-btn {
-  font-family: inherit;
-  font-size: 16px;
-  line-height: 1.2;
-  font-weight: bold;
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-  width: 100%;
-  padding: 15px 20px;
-  border-radius: 30px;
+.option-btn{
+  display:grid;
+  gap:6px;
+  padding:16px 14px;
+  border-radius:16px;
+  text-decoration:none;
+  color:#0e0e14;
+  font-weight:800;
+  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(230,235,255,.92));
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 10px 30px rgba(0,0,0,.18);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.option-btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(102,126,234,.35);filter:saturate(1.05)}
+.option-btn:active{transform:scale(.99)}
+.option-sub{font-weight:700;font-size:12px;opacity:.7}
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-
-  cursor: pointer;
-  text-decoration: none;
-
-  background: linear-gradient(135deg, #f6f8fa, #d9e2ec);
-  color: #333;
-
-  border: 2px solid transparent;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-
-  position: relative;
-  transform: scale(1);
-  transform-origin: center;
-  transition: all 0.3s ease;
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .rise,.bounce{animation:none}
 }
 
-.link-btn:hover {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-  border: 2px solid white;
-  transform: scale(1.05);
-  box-shadow: 0 8px 15px rgba(102, 126, 234, 0.6);
-}
-
-.link-btn:active {
-  transform: scale(1.02);
-}
-
-.icon {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.left-icon {
-  margin-right: 5px;
-}
-
-.right-icon {
-  margin-left: 5px;
-}
-
-.extra-top-space {
-  margin-top: 50px;
-}
-
-/* Modal / Overlay */
-.modal-overlay {
-  position: fixed;
-  display: grid;
-  background: rgba(0, 0, 0, 0.35);
-  padding: 20px;
-  z-index: 999;
-  inset: 0;
-  place-items: center;
-}
-
-.modal {
-  width: min(720px, 100%);
-  border-radius: 22px;
-  padding: 22px;
-  color: #f7f7fb;
-  background: rgba(25, 20, 35, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
-}
-
-.modal h2 {
-  font-size: 20px;
-  margin-bottom: 6px;
-}
-
-.modal p {
-  margin-bottom: 16px;
-  opacity: 0.9;
-}
-
-.modal-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.option-btn {
-  display: grid;
-  gap: 6px;
-  padding: 16px 14px;
-  border-radius: 16px;
-  text-decoration: none;
-  color: #0e0e14;
-  font-weight: 800;
-
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(230, 235, 255, 0.92));
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-
-  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
-}
-
-.option-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 40px rgba(102, 126, 234, 0.35);
-  filter: saturate(1.05);
-}
-
-.option-btn:active {
-  transform: translateY(0px) scale(0.99);
-}
-
-.option-sub {
-  font-weight: 700;
-  font-size: 12px;
-  opacity: 0.7;
-}
-
-.modal-overlay[hidden] {
-  display: none !important;
-}
-
-/* Copy URL Button Styling */
-.copy-url-btn {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  width: 40px;
-  height: 40px;
-  background-color: #667eea;
-  border: none;
-  border-radius: 50%;
-  color: white;
-  font-size: 22px;
-  cursor: pointer;
-  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.6);
-  transition: background-color 0.3s ease, filter 250ms ease, transform 250ms ease;
-  z-index: 10;
-  overflow: hidden;
-  display: block;
-}
-
-.copy-url-btn:hover {
-  background-color: #764ba2;
-}
-
-.copy-url-btn.is-blurred {
-  filter: blur(10px);
-  transform: scale(0.995);
-}
-
-.copy-url-btn .icon {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(1);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-  user-select: none;
-  line-height: 1;
-  width: 100%;
-  text-align: center;
-}
-
-.clipboard-icon {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-  z-index: 2;
-}
-
-.checkmark-icon {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.5);
-  z-index: 1;
-  color: #4CAF50;
-}
-
-.copy-url-btn.copied .clipboard-icon {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.5);
-  z-index: 1;
-}
-
-.copy-url-btn.copied .checkmark-icon {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-  z-index: 2;
-}
-
-/* Bouncing character */
-#bouncingCharacterContainer {
-  margin-top: 40px;
-  margin-bottom: 0px;
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  cursor: pointer;
-  user-select: none;
-}
-
-#BouncingRainyPaintStyle {
-  width: 44px;
-  height: auto;
-  display: block;
-  transform-origin: bottom center;
-  will-change: transform;
-}
-
-/* Bottom stays visually anchored, only top "jiggles" vertically */
-@keyframes topJiggle {
-  0%   { transform: scaleY(1) translateY(0); }
-  20%  { transform: scaleY(1.08) translateY(-2px); }
-  40%  { transform: scaleY(0.94) translateY(0); }
-  60%  { transform: scaleY(1.05) translateY(-1px); }
-  80%  { transform: scaleY(0.97) translateY(0); }
-  100% { transform: scaleY(1) translateY(0); }
-}
-
-.bounce {
-  animation: topJiggle 0.55s ease;
-}
-
-/* Footer */
-footer#footer {
-  width: 100%;
-  margin-top: 2px;
-  padding: 10px 0 0;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.footer-content {
-  width: 100%;
-}
-
-.footer-content p {
-  margin-bottom: 8px;
-  font-size: 13px;
-  opacity: 0.9;
-}
-
-.footer-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 12px;
-}
-
-.footer-nav a {
-  color: rgba(255, 255, 255, 0.84);
-  text-decoration: none;
-  transition: opacity 0.2s ease, color 0.2s ease;
-}
-
-.footer-nav a:hover {
-  color: white;
-  opacity: 1;
-}
-
-.footer-nav span {
-  opacity: 0.6;
-}
-
-@media (max-width: 520px) {
-  .modal-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .container {
-    margin-top: 60px;
-  }
-
-  .link-btn {
-    font-size: 15px;
-    padding: 14px 16px;
-  }
+/* ---------- Small screens ---------- */
+@media (max-width:520px){
+  .modal-actions{grid-template-columns:1fr}
+  .container{margin-top:60px}
+  .link-btn{font-size:15px;padding:14px 16px}
 }
