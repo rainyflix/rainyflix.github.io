@@ -1,208 +1,138 @@
-// photography.js
+// photography.js — gallery lightbox + scroll reveal
+// Depends on ScrollLock from /script.js (loaded first).
+(() => {
+  'use strict';
 
-// Element references with renamed variables to avoid conflicts
-const photoOverlay = document.getElementById('imageOverlay');
-const photoModal = document.getElementById('imageModal');
-const photoPage = document.getElementById('page');
-const lightboxFigure = document.getElementById('lightboxFigure');
-const lightboxTitle = document.getElementById('lightboxTitle');
-const lightboxDesc = document.getElementById('lightboxDesc');
-const closeLightboxBtn = document.getElementById('closeLightbox');
-const thumbs = document.querySelectorAll('.thumb');
+  const $ = (id) => document.getElementById(id);
+  const overlay = $('imageOverlay');
+  const modal = $('imageModal');
+  const image = $('lightboxImage');
+  const titleEl = $('lightboxTitle');
+  const descEl = $('lightboxDesc');
+  const prevBtn = $('previousImage');
+  const nextBtn = $('nextImage');
+  const buyBtn = $('purchaseButton');
+  const buyStatus = $('purchaseStatus');
+  const grid = document.querySelector('.thumb-grid');
+  const thumbs = [...document.querySelectorAll('.thumb')];
 
-// Artwork library: keys map to large image HTML strings or SVGs
-const artworkLibrary = {
-  'art-1': `<img src="../images/photography/moss-tree.jpg" alt="A moss-covered tree" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-2': `<img src="../images/photography/a-reflective-world.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-3': `<img src="../images/photography/hanging-lanterns.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-4': `<img src="../images/photography/edinburgh-christmas-market.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-5': `<img src="../images/photography/sunflower-garden.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-6': `<img src="../images/photography/fjord-sunset.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-7': `<img src="../images/photography/festplassen.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-8': `<img src="../images/photography/curious-cat.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-9': `<img src="../images/photography/dry-river-drain.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-10': `<img src="../images/photography/glowing-mushrooms.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-11': `<img src="../images/photography/cold-smile.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-12': `<img src="../images/photography/sleeping-bee.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-13': `<img src="../images/photography/cityscape-dawn.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-14': `<img src="../images/photography/misty-tower.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  'art-15': `<img src="../images/photography/norwegian-aurora.jpg" alt="Another large image" style="width: 100%; height: auto; border-radius: 28px;" />`,
-  // Add other artworks similarly...
-};
+  let index = -1;
+  let returnFocus = null;
+  let purchaseUrl = '';
 
-  const photoThumbList = Array.from(thumbs);
-  const previousImageBtn = document.getElementById('previousImage');
-  const nextImageBtn = document.getElementById('nextImage');
-  const photoPurchaseButton = document.getElementById('purchaseButton');
-  const photoPurchaseStatus = document.getElementById('purchaseStatus');
+  // Large image: data-full if the thumbnail has one, otherwise the thumbnail's own file.
+  const fullSrc = (thumb) => thumb.dataset.full || thumb.querySelector('img').src;
 
-  let currentPhotoIndex = -1;
-  let photoReturnFocus = null;
-  let savedPhotoBodyPadding = '';
-
-  function getScrollbarWidth() {
-    return Math.max(
-      0,
-      window.innerWidth - document.documentElement.clientWidth
-    );
+  function preload(offset) {
+    if (thumbs.length < 2) return;
+    new Image().src = fullSrc(thumbs[(index + offset + thumbs.length) % thumbs.length]);
   }
 
-  // Shared by thumbnail clicks and previous/next navigation.
-  function renderPhoto(button) {
-    const title = button.dataset.title || 'Expanded image';
-    const subtitle = button.dataset.subtitle || 'Portfolio preview';
-    const artKey = button.dataset.art || 'art-1';
-    const purchaseLink = (button.dataset.purchaseLink || '').trim();
+  function render(thumb, direction = 1) {
+    const thumbImg = thumb.querySelector('img');
+    const title = thumb.querySelector('strong')?.textContent || 'Expanded image';
 
-    lightboxTitle.textContent = title;
-    lightboxDesc.textContent = subtitle;
-    lightboxFigure.innerHTML =
-      artworkLibrary[artKey] || artworkLibrary['art-1'];
+    titleEl.textContent = title;
+    descEl.textContent = thumb.querySelector('.thumb-label span')?.textContent || 'Portfolio preview';
+    image.alt = thumbImg.alt || title;
+    image.src = fullSrc(thumb);
 
-    const expandedImage = lightboxFigure.querySelector('img');
-    if (expandedImage) {
-      expandedImage.alt = button.querySelector('img')?.alt || title;
-    }
+    purchaseUrl = (thumb.dataset.purchaseLink || '').trim();
+    buyBtn.disabled = !purchaseUrl;
+    buyStatus.textContent = purchaseUrl ? 'Available' : 'Unavailable';
 
-    if (photoPurchaseButton && photoPurchaseStatus) {
-      const available = purchaseLink !== '';
+    // Warm the cache for the photo the viewer is most likely to open next.
+    image.addEventListener('load', () => preload(direction), { once: true });
+  }
 
-      photoPurchaseButton.disabled = !available;
-      photoPurchaseButton.classList.toggle('disabled', !available);
-      photoPurchaseStatus.textContent = available
-        ? 'Available'
-        : 'Unavailable';
+  function open(thumb) {
+    index = thumbs.indexOf(thumb);
+    if (index < 0) return;
+    render(thumb);
 
-      photoPurchaseButton.onclick = available
-        ? () => window.open(purchaseLink, '_blank', 'noopener,noreferrer')
-        : null;
+    if (overlay.hidden) {
+      returnFocus = thumb;
+      ScrollLock.lock();
+      overlay.hidden = false;
+      modal.focus({ preventScroll: true });
     }
   }
 
-  function openLightbox(button) {
-    if (!photoOverlay || !photoModal || !lightboxFigure) return;
-
-    currentPhotoIndex = photoThumbList.indexOf(button);
-    if (currentPhotoIndex < 0) return;
-
-    renderPhoto(button);
-
-    if (photoOverlay.hidden) {
-      photoReturnFocus = button;
-      savedPhotoBodyPadding = document.body.style.paddingRight;
-
-      // Measure BEFORE showing the overlay or locking page scrolling.
-      const scrollbarWidth = getScrollbarWidth();
-      const currentPadding =
-        parseFloat(getComputedStyle(document.body).paddingRight) || 0;
-
-      document.body.style.paddingRight =
-        currentPadding + scrollbarWidth + 'px';
-      document.body.classList.add('modal-open');
-
-      photoOverlay.hidden = false;
-      closeLightboxBtn.focus({ preventScroll: true });
-    }
+  function navigate(direction) {
+    if (overlay.hidden || thumbs.length < 2) return;
+    index = (index + direction + thumbs.length) % thumbs.length;
+    render(thumbs[index], direction);
   }
 
-  function navigatePhoto(direction) {
-    if (photoOverlay.hidden || photoThumbList.length < 2) return;
-
-    currentPhotoIndex =
-      (currentPhotoIndex + direction + photoThumbList.length) %
-      photoThumbList.length;
-
-    renderPhoto(photoThumbList[currentPhotoIndex]);
+  function close() {
+    if (overlay.hidden) return;
+    overlay.hidden = true;
+    ScrollLock.unlock();
+    image.removeAttribute('src');
+    returnFocus?.focus({ preventScroll: true });
   }
 
-  function closeModal() {
-    if (!photoOverlay || photoOverlay.hidden) return;
-
-    photoOverlay.hidden = true;
-    document.body.style.paddingRight = savedPhotoBodyPadding;
-    document.body.classList.remove('modal-open');
-    lightboxFigure.innerHTML = '';
-
-    photoReturnFocus?.focus({ preventScroll: true });
-  }
-
-  photoThumbList.forEach((thumb) => {
-    thumb.addEventListener('click', () => openLightbox(thumb));
+  grid.addEventListener('click', (e) => {
+    const thumb = e.target.closest('.thumb');
+    if (thumb) open(thumb);
   });
 
-  previousImageBtn?.addEventListener('click', () => navigatePhoto(-1));
-  nextImageBtn?.addEventListener('click', () => navigatePhoto(1));
-
-  // Hide navigation if there is only one photograph.
-  if (previousImageBtn) previousImageBtn.hidden = photoThumbList.length < 2;
-  if (nextImageBtn) nextImageBtn.hidden = photoThumbList.length < 2;
-
-  closeLightboxBtn.addEventListener('click', closeModal);
-
-  photoOverlay.addEventListener('click', (event) => {
-    if (event.target === photoOverlay) closeModal();
+  prevBtn.addEventListener('click', () => navigate(-1));
+  nextBtn.addEventListener('click', () => navigate(1));
+  $('closeLightbox').addEventListener('click', close);
+  buyBtn.addEventListener('click', () => {
+    if (purchaseUrl) window.open(purchaseUrl, '_blank', 'noopener,noreferrer');
+  });
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) close();
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (photoOverlay.hidden) return;
+  // No navigation buttons when there is only one photo.
+  prevBtn.hidden = nextBtn.hidden = thumbs.length < 2;
 
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      closeModal();
-      return;
-    }
+  document.addEventListener('keydown', (e) => {
+    if (overlay.hidden) return;
 
-    const isEditing = event.target instanceof Element &&
-      event.target.closest('input, textarea, select, [contenteditable="true"]');
-
-    if (!isEditing && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
-      event.preventDefault();
-      navigatePhoto(event.key === 'ArrowLeft' ? -1 : 1);
-      return;
-    }
-
-    // Keep keyboard focus inside the open dialog.
-    if (event.key === 'Tab') {
-      const focusable = Array.from(
-        photoModal.querySelectorAll(
-          'button:not([disabled]), a[href], input:not([disabled]), ' +
-          'select:not([disabled]), textarea:not([disabled]), ' +
-          '[tabindex]:not([tabindex="-1"])'
-        )
-      ).filter((element) => element.getClientRects().length > 0);
-
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      navigate(e.key === 'ArrowLeft' ? -1 : 1);
+    } else if (e.key === 'Tab') {
+      // Keep keyboard focus inside the dialog.
+      const focusable = [...modal.querySelectorAll('button:not([disabled])')]
+        .filter((el) => el.getClientRects().length);
       if (!focusable.length) return;
 
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       const active = document.activeElement;
+      const outside = active === modal || !modal.contains(active);
 
-      if (event.shiftKey && (active === first || !photoModal.contains(active))) {
-        event.preventDefault();
+      if (e.shiftKey && (active === first || outside)) {
+        e.preventDefault();
         last.focus();
-      } else if (!event.shiftKey &&
-                 (active === last || !photoModal.contains(active))) {
-        event.preventDefault();
+      } else if (!e.shiftKey && (active === last || outside)) {
+        e.preventDefault();
         first.focus();
       }
     }
   });
 
-  // Existing scroll-reveal behavior.
+  // Scroll reveal: elements with .reveal fade in the first time they enter view.
   const revealItems = document.querySelectorAll('.reveal');
 
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.style.animation = 'riseIn 0.7s ease backwards';
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.15 });
     revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add('is-visible'));
   }
+})();
