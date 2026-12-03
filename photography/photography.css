@@ -23,15 +23,17 @@
 }
 
 .hero-photo{
+  --hero-min:294px;
   min-width:min(440px,100%);
   max-width:748px;
-  min-height:294px;
+  min-height:var(--hero-min);
   max-height:495px;
 }
 .hero-photo img{
   display:block;
   width:100%;
   height:auto;
+  min-height:var(--hero-min);
   object-fit:cover;
   object-position:40% center;
 }
@@ -63,7 +65,6 @@
 
 .intro-panel{
   max-width:542px;
-  max-height:676px;
   padding:28px;
   display:flex;
   flex-direction:column;
@@ -84,11 +85,13 @@
   line-height:.95;
 }
 .intro-panel p{
+  margin-bottom:21px;
   max-width:42ch;
   font-size:1rem;
   line-height:1.7;
   color:rgba(255,255,255,.82);
 }
+.intro-panel p:last-child{margin-bottom:0}
 
 /* ---------- Gallery ---------- */
 .gallery-section{display:grid;gap:16px}
@@ -108,7 +111,8 @@
 }
 .gallery-head span{font-size:.92rem;color:rgba(255,255,255,.74)}
 
-.thumb-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+/* Thumbnails are at most 290 x 360 px. Wider screens fit more per row; the block of thumbnails stays centred. */
+.thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),290px));justify-content:center;gap:16px}
 
 .thumb{
   position:relative;
@@ -116,7 +120,7 @@
   border:0;
   border-radius:22px;
   overflow:hidden;
-  aspect-ratio:4/5;
+  aspect-ratio:29/36;
   background:rgba(255,255,255,.08);
   box-shadow:0 10px 25px rgba(0,0,0,.22);
   cursor:pointer;
@@ -130,9 +134,10 @@
   border-radius:22px;
   transition:transform .22s ease-out;
 }
-.thumb:hover img,
-.thumb:focus-visible img{transform:scale(1.04)}
-.thumb:focus-visible{outline:2px solid #bea6e6;outline-offset:4px}
+.thumb:hover img{transform:scale(1.04)}
+.thumb:focus-visible{outline:none}
+body:not(.using-pointer) .thumb:focus-visible{outline:2px solid #bea6e6;outline-offset:4px}
+body:not(.using-pointer) .thumb:focus-visible img{transform:scale(1.04)}
 
 .thumb::after{
   content:"";
@@ -234,6 +239,10 @@
   color:#fff;
   box-shadow:0 4px 12px rgba(102,126,234,.6);
 }
+
+/* Print sales are switched off for now. Delete this line to bring the purchase button back. */
+.purchase-section{display:none}
+
 .status-text{margin-top:4px;font-size:.75rem;color:inherit}
 
 /* Hidden by design: close with Esc, a click outside, or the overlay. */
@@ -290,7 +299,8 @@
 }
 .lightbox-nav:hover{background:rgba(105,76,142,.96);transform:translateY(-50%) scale(1.06)}
 .lightbox-nav:active{transform:translateY(-50%) scale(.95)}
-.lightbox-nav:focus-visible{outline:2px solid #eee4ff;outline-offset:4px}
+.lightbox-nav:focus-visible{outline:none}
+body:not(.using-pointer) .lightbox-nav:focus-visible{outline:2px solid #eee4ff;outline-offset:4px}
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
@@ -300,7 +310,7 @@
   .modal-overlay:not([hidden]) .lightbox-modal{animation:none}
   .js .reveal:not(.is-visible){opacity:1}
   .thumb img,.lightbox-nav{transition:none}
-  .thumb:hover img,.thumb:focus-visible img{transform:none}
+  .thumb:hover img,body:not(.using-pointer) .thumb:focus-visible img{transform:none}
 }
 
 /* ---------- Responsive ---------- */
@@ -310,8 +320,7 @@
 }
 
 @media (max-width:900px){
-  .hero-photo{min-height:340px}
-  .thumb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-photo{--hero-min:340px}
 }
 
 @media (max-width:720px){
@@ -324,6 +333,5 @@
   .container{margin-top:18px}
   .intro-panel{padding:22px}
   .hero-caption{left:18px;right:18px;bottom:18px;padding-left:0;padding-right:0}
-  .thumb-grid{grid-template-columns:1fr}
-  .lightbox-meta{flex-direction:column;align-items:flex-start}
+  .lightbox-meta{flex-direction:column;align-items:center;text-align:center}
 }
