@@ -120,6 +120,13 @@
     }
   });
 
+  // Track mouse vs keyboard use. After the lightbox closes, focus returns to the thumbnail
+  // you opened; that focus ring should only show for keyboard users, not under the mouse.
+  document.addEventListener('pointermove', () => document.body.classList.add('using-pointer'), { passive: true });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') document.body.classList.remove('using-pointer');
+  });
+
   // Scroll reveal: elements with .reveal fade in the first time they enter view.
   const revealItems = document.querySelectorAll('.reveal');
 
